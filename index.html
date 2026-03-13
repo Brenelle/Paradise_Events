@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paradise Event Management | Elegant Experiences</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --bg-cream: #f9f7f2;
+            --accent-pink: #d9b3b3;
+            --slate: #4a5a5e;
+            --text-dark: #333;
+            --white: #ffffff;
+            --gold: #906d32;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 5%;
+            background: transparent;
+            color: white;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.4s ease;
+        }
+
+        .navbar.scrolled {
+            background: var(--slate); 
+            padding: 15px 5%;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: color 0.4s ease, opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.7;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            letter-spacing: 6px;
+            font-weight: 400;
+            color: white;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            position: relative;
+            background: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)), 
+                        url('https://www.lovemydress.net/wp-content/uploads/2018/10/Banqueting-House-Historic-Royal-Palaces-wedding-venue.-Image-credit-Lily-Sawyer.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0% 100%);
+            z-index: 10;
+            height: 100vh; 
+            width: 100%;
+        }
+
+        .hero-content {
+            position: relative;
+            width: 80%;
+            max-width: 1200px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end; 
+        }
+
+        .floating-img {
+            position: absolute;
+            left: 0%;
+            top: 55%;
+            transform: translateY(-50%);
+            width: 450px; 
+            border: 5px solid var(--white);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            z-index: 2;
+        }
+
+        .hero-text {
+            z-index: 3;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 6.5rem; 
+            color: var(--white);
+            line-height: 0.8;
+            text-align: right;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+
+        .hero-btn {
+            background: transparent;
+            color: var(--white);
+            border: 1px solid var(--white);
+            padding: 18px 45px;
+            font-size: 0.85rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-family: 'Montserrat', sans-serif;
+            text-decoration: none;
+        }
+
+        .hero-btn:hover {
+            background: var(--white);
+            color: var(--slate);
+        }
+
+        /* Intro Section */
+        .intro {
+            padding: 50px 10% 50px; 
+            text-align: center;
+            position: relative;
+            z-index: 4;
+            background-color: var(--bg-cream);
+        }
+
+        .intro p {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: var(--text-dark);
+            line-height: 1.4;
+        }
+
+        /* --- PARALLAX GALLERY SECTION --- */
+        .gallery {
+            position: relative;
+            padding: 100px 0 150px;
+            text-align: center;
+            background-color: var(--gold);
+            z-index: 20; 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding: 0 5%;
+        }
+
+        .grid-item {
+            overflow: hidden;
+            height: 350px;
+        }
+
+        .grid-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .grid-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .view-link {
+            display: inline-block;
+            margin-top: 40px;
+            font-size: 0.8rem;
+            letter-spacing: 4px;
+            color: var(--white);
+            text-decoration: none;
+            border-bottom: 1px solid var(--white);
+            padding-bottom: 5px;
+        }
+
+        /* --- THE PARALLAX REVEAL (ABOUT) --- */
+        .about {
+            position: sticky;
+            top: 0;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            padding: 120px 5% 120px 10%;
+            z-index: 5; 
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            width: 100%;
+        }
+
+        .about-text {
+            flex: 1.2;
+        }
+
+        .about-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            color: var(--slate);
+        }
+
+        .italic-sub {
+            font-style: italic;
+            color: var(--accent-pink);
+            margin-bottom: 25px;
+            font-size: 1.2rem;
+        }
+
+        .about-text p {
+            margin-bottom: 30px;
+            font-weight: 400;
+            opacity: 0.9;
+            max-width: 600px;
+        }
+
+        .about-image {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+            position: relative;
+        }
+
+        .about-image img {
+            width: 85%;
+            height: 600px;
+            object-fit: cover;
+            box-shadow: 20px 20px 0px var(--accent-pink);
+        }
+
+        .middle-floating-img {
+            position: absolute;
+            right: 35%;
+            top: 60%;
+            transform: translateY(-50%);
+            width: 300px;
+            z-index: 5;
+            border: 10px solid var(--white);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        /* --- STATS SECTION --- */
+        .stats-section {
+            position: relative;
+            z-index: 25;
+            background-color: var(--gold);
+            padding: 100px 10% 80px;
+        }
+
+        .stats-header {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+        }
+
+        .stat-box h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            margin-bottom: 10px;
+            color: var(--white);
+        }
+
+        .stat-box p {
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        /* --- PARALLAX DIVIDER --- */
+        .parallax-divider {
+            height: 350px;
+            background-image: url('https://media2.insideweddings.com/images/33e79d8ce83ff7f8bc59f9803d762800.original.jpg');
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            position: relative;
+            z-index: 24;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .parallax-divider::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .parallax-divider h2 {
+            position: relative;
+            z-index: 1;
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-style: italic;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* --- SERVICES SECTION --- */
+        .services-section {
+            position: relative;
+            z-index: 25;
+            background-color: var(--bg-cream);
+            padding: 120px 10%;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .service-card {
+            padding: 40px;
+            background: var(--white);
+            transition: all 0.4s ease;
+            border: 1px solid transparent;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            background: var(--white);
+            border-color: var(--accent-pink);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+        }
+
+        .service-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--slate);
+        }
+
+        .service-card p {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .service-card .service-tag {
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent-pink);
+            font-weight: 700;
+        }
+
+        /* --- NEW: FORM SECTION --- */
+        .form-section {
+            position: relative;
+            z-index: 25;
+            background-color: var(--white);
+            padding: 100px 10%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 900px;
+            background: var(--bg-cream);
+            padding: 60px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.05);
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 50px;
+        }
+
+        .form-info h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: var(--slate);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .form-info p {
+            font-size: 0.9rem;
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        .event-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full {
+            grid-column: span 2;
+        }
+
+        .form-group label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--slate);
+        }
+
+        .form-group input, .form-group textarea {
+            padding: 12px;
+            border: 1px solid #ddd;
+            background: #fff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--accent-pink);
+        }
+
+        .form-btn {
+            grid-column: span 2;
+            background: var(--slate);
+            color: white;
+            border: none;
+            padding: 15px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+
+        .form-btn:hover {
+            background: var(--gold);
+        }
+
+        @media (max-width: 900px) {
+            .navbar { padding: 15px; }
+            .hero { clip-path: none; height: 80vh; background-attachment: scroll; }
+            .hero-text h1 { font-size: 3.5rem; text-align: center; }
+            .about-container { flex-direction: column; gap: 40px; }
+            .about-image { justify-content: center; }
+            .about-image img { width: 100%; height: 400px; }
+            .grid-container { grid-template-columns: repeat(2, 1fr); }
+            .services-grid { grid-template-columns: 1fr; }
+            .stats-header { flex-direction: column; gap: 40px; }
+            .floating-img, .middle-floating-img { display: none; }
+            .about { position: relative; }
+            .parallax-divider { background-attachment: scroll; height: 300px; }
+            .parallax-divider h2 { font-size: 2rem; }
+            
+            .form-container { grid-template-columns: 1fr; padding: 40px 20px; }
+            .event-form { grid-template-columns: 1fr; }
+            .form-group.full { grid-column: span 1; }
+            .form-btn { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar" id="mainNav">
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+        </div>
+        <div class="logo">PARADISE</div>
+        <div class="nav-links">
+            <a href="#gallery">Gallery</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <header class="hero" id="home">
+        <div class="hero-content">
+            <div class="floating-img">
+                <img src="https://www.brides.com/thmb/0hpaL553JpptOiaem9kn3ABTj10=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/Carolyn-Vic_09-eb0d01f6ed5d460e8c45ff58829b0d20.jpg" alt="Portrait" style="width:100%">
+            </div>
+            
+            <div class="hero-text">
+                <h1>PARADISE<br>EVENTS</h1>
+                <a href="#about" class="hero-btn">Plan Your Event</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="intro">
+        <p>Crafting unforgettable experiences, tailored to your moments. From conceptualization to final management, we handle every detail.</p>
+    </section>
+
+    <section class="gallery" id="gallery">
+        <div class="grid-container">
+            <div class="grid-item"><img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?q=80&w=400" alt="Table Setting"></div>
+            <div class="grid-item"><img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=400" alt="Event Venue"></div>
+            <div class="grid-item"><img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?q=80&w=400" alt="Celebration"></div>
+            <div class="grid-item"><img src="https://images.unsplash.com/photo-1502635385003-ee1e6a1a742d?q=80&w=400" alt="Decor"></div>
+        </div>
+        <a href="#" class="view-link">View more</a>
+    </section>
+
+    <section class="about" id="about">
+        <div class="middle-floating-img">
+            <img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?q=80&w=400" alt="Floral Detail" style="width: 100%;">
+        </div>
+
+        <div class="about-container">
+            <div class="about-text">
+                <h2>Turning Dreams into Celebrations</h2>
+                <p class="italic-sub">"Creating beauty in every small detail."</p>
+                <p>At Paradise Events, we turn special moments into beautiful memories. With a love for thoughtful details and timeless elegance, we create events that feel personal, seamless, and unforgettable.</p>
+            </div>
+            <div class="about-image">
+                <img src="https://assets.simpleviewinc.com/simpleview/image/upload/c_limit,q_75,w_1200/v1/crm/stmaarten/ParadiseEventHall1_6247acfe-5056-bf3f-9bbb02085869a65b.jpg" alt="about-image">
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="stats-header">
+            <div class="stat-box reveal">
+                <h3>50+</h3>
+                <p>Successful Events</p>
+            </div>
+            <div class="stat-box reveal">
+                <h3>30</h3>
+                <p>Happy Clients</p>
+            </div>
+            <div class="stat-box reveal">
+                <h3>5+</h3>
+                <p>Years Experience</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="parallax-divider">
+        <h2>Excellence in Every Detail</h2>
+    </div>
+
+    <section class="services-section" id="services">
+        <div class="services-grid">
+            <div class="service-card reveal">
+                <span class="service-tag">Celebrations</span>
+                <h4>Weddings</h4>
+                <p>Bespoke planning for your special day, focusing on elegant aesthetics and seamless coordination from "Yes" to "I Do."</p>
+            </div>
+            <div class="service-card reveal">
+                <span class="service-tag">Professional</span>
+                <h4>Corporate</h4>
+                <p>Sophisticated gala dinners, product launches, and conferences that align perfectly with your brand's identity.</p>
+            </div>
+            <div class="service-card reveal">
+                <span class="service-tag">Creative</span>
+                <h4>Design & Decor</h4>
+                <p>Conceptualizing themes and floral arrangements that transform ordinary spaces into extraordinary environments.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="form-section" id="contact">
+        <div class="form-container reveal">
+            <div class="form-info">
+                <h2>Let's Start Planning</h2>
+                <p>Fill out the form to get a personalized consultation for your upcoming event.</p>
+            </div>
+            <form class="event-form">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" placeholder="Your full name" required>
+                </div>
+                <div class="form-group">
+                    <label>Event Type</label>
+                    <input type="text" placeholder="e.g. Wedding, Gala" required>
+                </div>
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" placeholder="Venue or City" required>
+                </div>
+                <div class="form-group">
+                    <label>Event Date</label>
+                    <input type="date">
+                </div>
+                <div class="form-group full">
+                    <label>Note</label>
+                    <textarea rows="4" placeholder="Tell us more about your vision..."></textarea>
+                </div>
+                <button type="submit" class="form-btn">Submit Inquiry</button>
+            </form>
+        </div>
+    </section>
+
+    <script>
+        /* --- NAVBAR SCROLL SCRIPT --- */
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('mainNav');
+            if (window.scrollY > 80) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        /* --- REVEAL ON SCROLL SCRIPT --- */
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.grid-item, .about-text, .about-image, .reveal, .stat-box').forEach(el => {
+            el.style.opacity = "0";
+            el.style.transform = "translateY(40px)";
+            el.style.transition = "all 0.8s ease-out";
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
